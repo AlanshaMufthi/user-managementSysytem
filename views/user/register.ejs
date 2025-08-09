@@ -1,0 +1,289 @@
+<!-- <div class="register-box mx-auto mt-5">
+  <h2 class="text-center mb-4 fw-bold">Create Account 📝</h2>
+  <form id="registerform" action="/user/register" method="POST">
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" />
+    </div>
+
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" />
+    </div>
+
+    <div class="mb-3">
+      <label for="confirmPassword" class="form-label">Confirm Password</label>
+      <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" />
+    </div>
+
+    <div class="d-grid">
+      <button type="submit" class="btn btn-primary btn-block">Register</button>
+    </div>
+  </form>
+  <p class="text-center text-muted mt-3">
+    Already have an account?
+    <a href="/user/login">Login here</a>
+  </p>
+</div>
+
+<style>
+  .register-box {
+    background-color: white;
+    padding: 2.5rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 420px;
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .form-control:focus {
+    border-color: #6c63ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.25);
+  }
+
+  .btn-primary {
+    background-color: #6c63ff;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background-color: #574b90;
+  }
+
+  .text-muted a {
+    color: #6c63ff;
+    text-decoration: none;
+  }
+
+  .text-muted a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('registerform');
+
+    form.addEventListener('submit', function (event) {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+      if (!email || !password || !confirmPassword) {
+        event.preventDefault();
+        Swal.fire({
+          title: "All fields are required ✍️",
+          icon: "warning"
+        });
+      } else if (!emailPattern.test(email)) {
+        event.preventDefault();
+        Swal.fire({
+          title: "Invalid Email ❌",
+          text: "Please enter a valid email address.",
+          icon: "error"
+        });
+      } else if (password !== confirmPassword) {
+        event.preventDefault();
+        Swal.fire({
+          title: "Ouch!",
+          text: "Passwords do not match ⚠️",
+          imageUrl: '/images/mismatch password img.jpg',
+          imageWidth: 400,
+          imageHeight: 200,
+          imageAlt: "Password mismatch"
+        });
+      }
+    });
+  });
+</script>
+<% if (message === 'User already exists') { %>
+  <script>
+    Swal.fire({
+      title: "Oops!",
+      text: "User already exists ⚠️",
+      icon: "error"
+    });
+  </script>
+<% } else if (message === 'Passwords do not match ⚠️') { %>
+  <script>
+    Swal.fire({
+      title: "Password Mismatch!",
+      text: "Passwords do not match ❌",
+      icon: "warning"
+    });
+  </script>
+<% } else if (message === 'Something went wrong!') { %>
+  <script>
+    Swal.fire({
+      title: "Oops!",
+      text: "Something went wrong on our end.",
+      icon: "error"
+    });
+  </script>
+<% } %> -->
+
+<style>
+  body {
+    background-image: url("/images/Internet\ concept\ of\ global\ network\ conne….jpeg");
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  .register-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    animation: fadeIn 0.6s ease-in-out;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .register-box img {
+    max-width: 120px;
+    display: block;
+    margin: 0 auto 1rem auto;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .form-control:focus {
+    border-color: #6c63ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.25);
+  }
+
+  .btn-primary {
+    background-color: #6c63ff;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background-color: #574b90;
+  }
+
+  .text-muted a {
+    color: #6c63ff;
+    text-decoration: none;
+  }
+
+  .text-muted a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<div class="register-box mx-auto mt-5">
+  <img src="/images/register,now,register….jpeg" alt="Register Illustration" />
+  <h2 class="text-center mb-4 fw-bold">Create Account 📝</h2>
+  <form id="registerform" action="/user/register" method="POST">
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" />
+    </div>
+
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" />
+    </div>
+
+    <div class="mb-3">
+      <label for="confirmPassword" class="form-label">Confirm Password</label>
+      <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" />
+    </div>
+
+    <div class="d-grid">
+      <button type="submit" class="btn btn-primary btn-block">Register</button>
+    </div>
+  </form>
+  <p class="text-center text-muted mt-3">
+    Already have an account?
+    <a href="/user/login">Login here</a>
+  </p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('registerform');
+
+    form.addEventListener('submit', function (event) {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+      if (!email || !password || !confirmPassword) {
+        event.preventDefault();
+        Swal.fire({
+          title: "All fields are required ✍️",
+          icon: "warning"
+        });
+      } else if (!emailPattern.test(email)) {
+        event.preventDefault();
+        Swal.fire({
+          title: "Invalid Email ❌",
+          text: "Please enter a valid email address.",
+          icon: "error"
+        });
+      } else if (password !== confirmPassword) {
+        event.preventDefault();
+        Swal.fire({
+          title: "Ouch!",
+          text: "Passwords do not match ⚠️",
+          imageUrl: '/images/mismatch password img.jpg',
+          imageWidth: 400,
+          imageHeight: 200,
+          imageAlt: "Password mismatch"
+        });
+      }
+    });
+  });
+</script>
+
+<% if (message === 'User already exists') { %>
+  <script>
+    Swal.fire({
+      title: "Oops!",
+      text: "User already exists ⚠️",
+      icon: "error"
+    });
+  </script>
+<% } else if (message === 'Passwords do not match ⚠️') { %>
+  <script>
+    Swal.fire({
+      title: "Password Mismatch!",
+      text: "Passwords do not match ❌",
+      icon: "warning"
+    });
+  </script>
+<% } else if (message === 'Something went wrong!') { %>
+  <script>
+    Swal.fire({
+      title: "Oops!",
+      text: "Something went wrong on our end.",
+      icon: "error"
+    });
+  </script>
+<% } %>

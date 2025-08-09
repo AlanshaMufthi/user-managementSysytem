@@ -1,0 +1,126 @@
+
+<div style="background-image: url('/images/Login\ Concept\ stock\ illustration_\ Illustration\ of\ parole\ -\ 13160459.jpeg'); background-size: cover; background-position: center; min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+  <div class="login-box mx-auto mt-5">
+    <div class="text-center mb-3">
+      <img src="/images/Login macro_ Macro of Login and password on….jpeg" alt="Login Illustration" style="max-width: 120px;">
+    </div>
+    <h2 class="text-center mb-4 fw-bold">Welcome Back 👋</h2>
+    <form action="/user/login" method="POST">
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+        />
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+        />
+      </div>
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </div>
+    </form>
+
+    <p class="text-center text-muted mt-3">
+      Don't have an account?
+      <a href="/user/register">Register</a>
+    </p>
+  </div>
+</div>
+<style>
+  .login-box {
+  background: rgba(255, 255, 255, 0.15); /* Transparent white */
+  padding: 2.5rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 420px;
+  backdrop-filter: blur(12px); /* Glass blur effect */
+  -webkit-backdrop-filter: blur(12px); /* Safari support */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Soft border */
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .form-control:focus {
+    border-color: #6c63ff;
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.25);
+  }
+
+  .btn-primary {
+    background-color: #6c63ff;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background-color: #574b90;
+  }
+
+  .text-muted a {
+    color: #6c63ff;
+    text-decoration: none;
+  }
+
+  .text-muted a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<!-- SweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<% if (message === 'User does not exist') { %>
+  <script>
+    Swal.fire({
+      title: "Not Found ❌",
+      text: "User does not exist. Please register first.",
+      icon: "error"
+    });
+  </script>
+<% } else if (message === 'Incorrect Password') { %>
+  <script>
+    Swal.fire({
+      title: "Wrong Password 😓",
+      text: "Please double check your password.",
+      icon: "warning"
+    });
+  </script>
+<% } else if (message === 'Something Went Wrong') { %>
+  <script>
+    Swal.fire({
+      title: "Oops!",
+      text: "Something went wrong on our end.",
+      icon: "error"
+    });
+  </script>
+<% } else if (message === 'User created Successfully') { %>
+  <script>
+    Swal.fire({
+      title: "Success 🎉",
+      text: "Account created successfully. Please login.",
+      icon: "success"
+    });
+  </script>
+<% } %>
+
+

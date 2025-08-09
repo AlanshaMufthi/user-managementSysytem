@@ -1,0 +1,22 @@
+<body class="bg-dark">
+  <div class="container py-5">
+
+    <div class="card shadow-lg border-0 rounded-4">
+      <div class="card-body text-center">
+      <h1 class="display-5 fw-bold text-primary">Welcome, <%= user.email %> 🎉</h1>
+        <p class="lead">We're glad to have you here. Explore and enjoy your time on our platform.</p>
+        <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+          <a href="/profile" class="btn btn-outline-primary btn-lg rounded-pill px-4">View Profile</a>
+          <a href="/dashboard" class="btn btn-outline-success btn-lg rounded-pill px-4">Go to Dashboard</a>
+          <form action="/user/logout" method="GET">
+            <button type="submit" class="btn btn-danger btn-lg rounded-pill px-4">Logout</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="mt-5 text-center">
+      <h4 class="text-white">✨ Quick Tip</h4>
+      <p class="fst-italic text-white">“Stay consistent. Every small effort counts.”</p>
+    </div>
+  </div>
+</body>
